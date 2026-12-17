@@ -6,6 +6,7 @@ import {
   Database,
   Eye,
   FlaskConical,
+  Github,
   HeartPulse,
   Leaf,
   type LucideIcon,
@@ -118,9 +119,21 @@ export function Projects() {
             </motion.a>
           ))}
         </div>
-        <p className="body-copy mt-2 text-center text-gray-400">
-          Click a project card to explore its code and details on GitHub.
-        </p>
+        <motion.a
+          href="https://github.com/saran709?tab=repositories"
+          target="_blank"
+          rel="noreferrer"
+          aria-label="View all repositories on GitHub"
+          initial={{ opacity: 0, y: 8 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4 }}
+          viewport={{ once: true }}
+          className="mx-auto mt-2 inline-flex items-center gap-2 rounded-lg border border-neutral-800 bg-neutral-900/80 px-3 py-2 text-xs font-medium text-gray-200 transition-colors hover:border-neutral-600 hover:text-white sm:text-sm"
+        >
+          <Github aria-hidden="true" className="h-4 w-4 shrink-0" />
+          <span>View all repositories</span>
+          <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-gray-400" />
+        </motion.a>
       </div>
     </section>
   )

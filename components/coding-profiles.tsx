@@ -12,6 +12,8 @@ export function CodingProfiles() {
     { name: "Kaggle", url: "https://www.kaggle.com/saran709", icon: null },
     { name: "Codewars", url: "https://www.codewars.com/users/saran709", icon: null },
     { name: "HackerEarth", url: "https://www.hackerearth.com/@saran709", icon: null },
+    { name: "AtCoder", url: "https://atcoder.jp/users/saran709", icon: null },
+    { name: "Stack Overflow", url: "https://stackoverflow.com/users/29795911/saran-r", icon: null },
   ]
 
   return (
@@ -42,7 +44,7 @@ export function CodingProfiles() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, delay: index * 0.04 }}
               viewport={{ once: true }}
-              className="group flex min-w-0 items-center justify-between gap-2 rounded-lg border border-neutral-800 bg-neutral-900/90 px-2.5 py-2.5 text-gray-300 transition-colors hover:border-neutral-600 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white last:col-span-2 last:w-1/2 last:justify-self-center sm:rounded-xl sm:px-4 sm:py-3 sm:last:col-span-3 sm:last:w-1/3"
+              className="group flex min-w-0 items-center justify-between gap-2 rounded-lg border border-neutral-800 bg-neutral-900/90 px-2.5 py-2.5 text-gray-300 transition-colors hover:border-neutral-600 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white last:col-span-2 last:w-1/2 last:justify-self-center sm:rounded-xl sm:px-4 sm:py-3 sm:last:col-span-1 sm:last:w-auto sm:last:justify-self-stretch"
             >
               <span className="flex min-w-0 items-center gap-3">
                 <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-neutral-800 text-xs font-semibold text-white sm:h-9 sm:w-9 sm:text-sm">
