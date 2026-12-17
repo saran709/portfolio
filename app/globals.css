@@ -124,6 +124,19 @@
   }
 }
 
+@layer components {
+  .body-copy {
+    font-size: 0.875rem;
+    line-height: 1.25;
+  }
+
+  @media (min-width: 640px) {
+    .body-copy {
+      font-size: 1rem;
+    }
+  }
+}
+
 /* Hide Next.js dev toolbar/overlay in development so it doesn't cover UI during previews
    This targets common dev-overlay IDs/classes; it's safe in production (element doesn't exist).
 */

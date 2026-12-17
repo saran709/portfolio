@@ -1,140 +1,126 @@
 "use client"
 import { motion } from "framer-motion"
-import { ExternalLink, Github } from "lucide-react"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import {
+  ArrowUpRight,
+  BrainCircuit,
+  Database,
+  Eye,
+  FlaskConical,
+  HeartPulse,
+  Leaf,
+  type LucideIcon,
+} from "lucide-react"
 
 const projects: {
   title: string
   description: string
   tags: string[]
   github: string
-  featured?: boolean
-  live?: string
+  icon: LucideIcon
 }[] = [
   {
-    title: "Genfolio",
-    description: "an intelligent portfolio-building platform that automatically generates personalized, professional portfolios for students and job seekers.",
-    tags: ["JavaScript", "Type Script", "Git & GitHub"],
-    github: "https://github.com/saran709/Genfolio",
-    featured: true,
+    title: "VitaGuard AI",
+    description:
+      "A personal safety-monitoring platform that combines a deterministic risk engine with AI-generated explanations and auditable alert workflows.",
+    tags: ["AI Explainability", "Risk Analysis", "Gemini", "MCP"],
+    github: "https://github.com/saran709/VitaGuard-AI",
+    icon: HeartPulse,
   },
   {
-    title: "Online Voting System using Python",
-    description: "a secure, scalable web application built with Python to enable authenticated voters to cast ballots remotely while preserving integrity, privacy, and auditability.",
-    tags: ["Python", "Django", "GUI"],
-    github: "https://github.com/saran709/Online_Voting_System_using_Python",
+    title: "AquaGuard AI",
+    description:
+      "Detects unusual water usage with machine learning and pairs the analytics dashboard with a retrieval-augmented conservation assistant.",
+    tags: ["Anomaly Detection", "RAG", "FastAPI", "FAISS"],
+    github: "https://github.com/saran709/1M1B-IBM-Project",
+    icon: Leaf,
   },
   {
-    title: "Timetable Generator",
-    description: "optimized, conflict-free class schedules by assigning courses, instructors, rooms, and time slots automatically",
-    tags: ["HTML5", "Bootstrap", "Plain JavaScript", "SheetJS"],
-    github: "https://github.com/saran709/timetable-generator",
+    title: "CourseFit AI",
+    description:
+      "A full-stack elective-allocation system combining AI-powered recommendations, student bidding, and stable course matching.",
+    tags: ["AI Recommendations", "FastAPI", "React", "Matching"],
+    github: "https://github.com/saran709/CourseFit-AI",
+    icon: BrainCircuit,
   },
-  // {
-  //   title: "Uber Clone",
-  //   description: "Uber Clone app.",
-  //   tags: ["React", "TypeScript", "Storybook", "Vitest"],
-  //   github: "https://github.com/saran709/Uber-Clone",
-  // },
-  // {
-  //   title: "Data Analytics Dashboard",
-  //   description: "Real-time data visualization dashboard with interactive charts and custom metrics.",
-  //   tags: ["Next.js", "Recharts", "Drizzle ORM", "PostgreSQL"],
-  //   github: "#",
-  //   live: "#",
-  // },
-  // {
-  //   title: "E-commerce Platform",
-  //   description: "Full-stack e-commerce solution with product management, payments, and inventory.",
-  //   tags: ["Next.js", "Stripe", "Prisma", "MongoDB"],
-  //   github: "#",
-  //   live: "#",
-  // },
+  {
+    title: "Dynamic Task-Planning Agent",
+    description:
+      "A PyTorch Deep Q-Network learns to navigate an obstacle-filled grid using reward feedback and experience replay.",
+    tags: ["Reinforcement Learning", "PyTorch", "DQN", "Python"],
+    github: "https://github.com/saran709/AI-Agents-for-Dynamic-Task-Planning",
+    icon: Database,
+  },
+  {
+    title: "Adsorption Removal Prediction",
+    description:
+      "A machine-learning pipeline predicts adsorption removal efficiency and compares linear, random-forest, gradient-boosting, and neural models.",
+    tags: ["Machine Learning", "Regression", "Scikit-learn", "Python"],
+    github: "https://github.com/saran709/chemical-project",
+    icon: FlaskConical,
+  },
+  {
+    title: "AI-Powered Women Safety Monitor",
+    description:
+      "A computer-vision prototype uses pose landmarks, motion analysis, and silent hand gestures to identify safety signals in real time.",
+    tags: ["Computer Vision", "OpenCV", "MediaPipe", "Python"],
+    github: "https://github.com/saran709/Real-Time-Women-Safety-",
+    icon: Eye,
+  },
 ]
 
 export function Projects() {
   return (
-    <section id="projects" className="relative pt-12 pb-8 sm:pt-16 sm:pb-12 bg-black overflow-hidden">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="projects" className="relative z-10 flex h-full flex-col justify-center overflow-hidden bg-neutral-950/70 py-2 sm:py-3">
+      <div className="mx-auto flex h-full w-full max-w-6xl flex-col justify-center px-3 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
-          className="text-center mb-8"
+          className="mb-2 text-center"
         >
-          <h2 className="text-4xl sm:text-5xl font-bold mb-4 text-white">Featured Projects</h2>
-          <p className="text-gray-400 text-lg">A selection of my latest work and side projects</p>
+          <h2 className="mb-1 text-2xl font-bold text-white sm:text-4xl">Featured Projects</h2>
+          <p className="body-copy mx-auto max-w-3xl text-gray-400">
+            Applied AI and machine-learning work across language models, recommendations, computer vision, and predictive analytics.
+          </p>
         </motion.div>
 
         {/* Projects Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3">
           {projects.map((project, index) => (
-            <motion.div
-              className="h-full"
+            <motion.a
               key={project.title}
+              href={project.github}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`Open ${project.title} on GitHub`}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: index * 0.05 }}
+              transition={{ duration: 0.5, delay: index * 0.05 }}
               viewport={{ once: true }}
+              className="block h-full min-w-0 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
-              <Card className="h-full bg-gray-900 border-gray-800 hover:border-gray-700 transition-all duration-300 hover:shadow-lg hover:shadow-gray-900/50 group overflow-hidden">
-                  <CardHeader>
-                  <CardTitle className="group-hover:text-white transition-colors">{project.title}</CardTitle>
-                  <CardDescription className="text-gray-300">{project.description}</CardDescription>
-                </CardHeader>
-                <CardContent className="flex flex-col flex-1">
-                  <div className="space-y-4">
-                    <div className="flex flex-wrap gap-2">
-                      {project.tags.map((tag) => (
-                        <span key={tag} className="text-xs px-3 py-1 rounded-full bg-gray-800 text-gray-300">
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="flex gap-4 mt-6 pt-6 border-t border-gray-800">
-                    <a
-                      href={project.github}
-                      className="flex items-center gap-2 text-gray-300 hover:text-white transition-colors text-sm"
-                    >
-                      <Github className="w-4 h-4" />
-                      Code
-                    </a>
-                    {project.live && (
-                      <a
-                        href={project.live}
-                        className="flex items-center gap-2 text-gray-300 hover:text-white transition-colors text-sm"
-                      >
-                        <ExternalLink className="w-4 h-4" />
-                        Live
-                      </a>
-                    )}
-                  </div>
-                </CardContent>
-              </Card>
-            </motion.div>
+              <div className="flex h-full min-h-[128px] flex-col rounded-xl border border-neutral-800 bg-neutral-900/90 p-2.5 transition-all duration-300 group-hover:border-neutral-600 group-hover:shadow-lg group-hover:shadow-neutral-900/50 sm:min-h-[168px] sm:p-4">
+                <div className="flex min-w-0 items-start gap-2">
+                  <project.icon aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-gray-400 transition-colors group-hover:text-white sm:h-5 sm:w-5" />
+                  <h3 className="min-w-0 text-xs font-semibold leading-tight text-white sm:text-base">{project.title}</h3>
+                </div>
+                <p className="mt-1 line-clamp-2 text-xs leading-snug text-gray-400 sm:mt-2 sm:text-sm">
+                  {project.description}
+                </p>
+                <div className="mt-auto flex items-center justify-between gap-1 pt-1.5 sm:pt-3">
+                  <span className="max-w-[75%] truncate rounded-full bg-neutral-800 px-2 py-0.5 text-[9px] text-gray-300 sm:text-[10px]">
+                    {project.tags[0]}
+                  </span>
+                  <ArrowUpRight aria-hidden="true" className="h-3 w-3 shrink-0 text-gray-500 transition-colors group-hover:text-white sm:h-4 sm:w-4" />
+                </div>
+              </div>
+            </motion.a>
           ))}
         </div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 8 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="mt-8 text-center"
-        >
-          <p className="text-gray-400 mb-3">For more projects, visit my GitHub profile.</p>
-          <a
-            href="https://github.com/saran709"
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-2 bg-gray-800 text-gray-200 rounded-lg border border-gray-700 hover:bg-gray-700 transition-colors"
-          >
-            <Github className="w-4 h-4" />
-            View more on GitHub
-          </a>
-        </motion.div>
+        <p className="body-copy mt-2 text-center text-gray-400">
+          Click a project card to explore its code and details on GitHub.
+        </p>
       </div>
     </section>
   )

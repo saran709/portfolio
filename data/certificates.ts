@@ -40,27 +40,37 @@ export const certificates = [
 export const achievements = [
   {
     title: "Multiple Hackathon Overall Winner",
-    description: "Led cross-functional teams to multiple first-place wins by rapidly prototyping full‑stack solutions focused on UX and real‑world impact.",
+    description: "Led teams to multiple hackathon wins with user-focused full-stack prototypes.",
     icon: "trophy",
   },
   {
     title: "Google Student Ambassador",
-    description: "Organized developer workshops and events, mentored peers, and acted as a campus liaison to promote Google developer programs.",
+    description: "Ran campus developer workshops, mentored peers, and promoted Google programs.",
     icon: "users",
   },
   {
-    title: "Intern at Infosys springboard",
-    description: "Built and deployed full‑stack web applications using React and Node.js, implemented REST APIs, and worked with CI/CD pipelines.",
+    title: "Infosys Springboard Intern",
+    description: "Built React and Node.js apps, REST APIs, and CI/CD workflows.",
     icon: "code",
   },
   {
     title: "GeeksforGeeks Student Ambassador",
-    description: "Represented GeeksforGeeks on campus, organized coding sessions and study groups, and promoted learning resources to fellow students.",
+    description: "Organized coding sessions and promoted GeeksforGeeks learning resources.",
     icon: "book",
   },
   {
     title: "Youth Mentor",
-    description: "Mentored young learners in coding and career skills, organized workshops and one-on-one guidance to help students build projects and prepare for technical interviews.",
+    description: "Mentored young learners in coding, projects, and interview preparation.",
     icon: "heart",
+  },
+  {
+    title: "HackerRank Campus Coding Initiatives",
+    description: "Led campus coding activities and encouraged HackerRank challenge participation.",
+    icon: "code",
+  },
+  {
+    title: "AI for Real-World Challenges · 1M1B",
+    description: "Joined 1M1B AI project work connecting technology with real-world challenges.",
+    icon: "lightbulb",
   },
 ]

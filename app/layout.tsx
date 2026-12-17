@@ -3,6 +3,8 @@ import type { Metadata, Viewport } from "next"
 import { Geist, Geist_Mono } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import Loader from "@/components/ui/loader"
+import { PageBackground } from "@/components/page-background"
+import { SectionNavigation } from "@/components/section-navigation"
 import { getSiteUrl } from "@/lib/site"
 import "./globals.css"
 
@@ -11,9 +13,9 @@ const _geistMono = Geist_Mono({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
-  title: "SARAN R - Full Stack Developer & Creative Technologist",
+  title: "SARAN R - Applied AI Engineer | Full-Stack Developer",
   description:
-    "Explore SARAN R's portfolio of interactive web experiences, 3D integrations, and full-stack projects. Also known as saran709 and saranr, with roots at Paavai Engineering College.",
+    "SARAN R is an Applied AI Engineer and Full-Stack Developer focused on Python, LLM integration, RAG, semantic search, and web applications. CSE student graduating in 2027; open to opportunities.",
   keywords: [
     "SARAN R",
     "Saran R Paavai",
@@ -22,8 +24,18 @@ export const metadata: Metadata = {
     "Saran R",
     "saran r paavai",
     "Paavai Engineering College",
+    "Applied AI Engineer",
+    "AI Application Developer",
+    "Full-Stack Developer",
+    "Python",
+    "Retrieval-Augmented Generation",
+    "RAG",
+    "Semantic Search",
+    "LLM Integration",
+    "Generative AI",
+    "LLM workflows",
     "Full Stack Developer",
-    "Java Backend",
+    "Java",
     "Portfolio",
     "React",
     "Next.js",
@@ -42,18 +54,18 @@ export const metadata: Metadata = {
   },
   // icons removed to disable favicon/tab image
   openGraph: {
-    title: "SARAN R - Full Stack Developer & Creative Technologist",
+    title: "SARAN R - Applied AI Engineer | Full-Stack Developer",
     description:
-      "Explore SARAN R's portfolio of interactive web experiences, 3D integrations, and full-stack projects. Also known as saran709 and saranr.",
+      "Explore SARAN R's applied AI and full-stack projects, experience, and technical background. Contact directly about opportunities.",
     siteName: "SARAN R",
     type: "website",
     url: "/",
   },
   twitter: {
     card: "summary_large_image",
-    title: "SARAN R - Full Stack Developer & Creative Technologist",
+    title: "SARAN R - Applied AI Engineer | Full-Stack Developer",
     description:
-      "Explore SARAN R's portfolio of interactive web experiences, 3D integrations, and full-stack projects. Also known as saran709 and saranr.",
+      "Applied AI Engineer and Full-Stack Developer building practical applications and exploring AI/LLM workflows.",
   },
 }
 
@@ -69,7 +81,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className="dark">
       <head>
         <meta name="google-site-verification" content="I2BYrsWNantOwzqHl-55e_N4EK6LPyIJlVImBZJWvNg" />
         {/* Schema.org JSON-LD for Person to help search engines associate names/affiliations */}
@@ -82,8 +94,11 @@ export default function RootLayout({
               name: "SARAN R",
               url: getSiteUrl(),
               alternateName: ["saran709", "saranr", "Saran R Paavai", "Saran R"],
-              jobTitle: "Full Stack Developer",
-              alumniOf: "Paavai Engineering College",
+              jobTitle: "Applied AI Engineer (Full-Stack)",
+              affiliation: {
+                "@type": "CollegeOrUniversity",
+                name: "Paavai Engineering College",
+              },
               sameAs: [
                 "https://github.com/saran709",
                 "https://www.linkedin.com/in/saran709/",
@@ -93,9 +108,13 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={`font-sans antialiased`}>
+      <body className={`h-dvh overflow-hidden font-sans antialiased`}>
         <Loader />
-        {children}
+        <main className="relative isolate h-full overflow-hidden bg-neutral-950 pb-16 text-white xl:pb-0">
+          <PageBackground />
+          {children}
+        </main>
+        <SectionNavigation />
         <Analytics />
       </body>
     </html>
