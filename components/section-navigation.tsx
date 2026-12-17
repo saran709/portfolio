@@ -150,7 +150,7 @@ export function SectionNavigation() {
   return (
     <nav
       aria-label="Portfolio sections"
-      className="fixed bottom-4 left-1/2 z-50 flex max-w-[calc(100vw-1rem)] -translate-x-1/2 flex-row gap-0 overflow-x-auto rounded-2xl border border-neutral-800 bg-neutral-900/90 p-1 shadow-xl backdrop-blur-md xl:bottom-auto xl:left-auto xl:right-4 xl:top-1/2 xl:-translate-y-1/2 xl:translate-x-0 xl:flex-col xl:gap-1 xl:overflow-visible xl:p-1.5"
+      className="scrollbar-hidden fixed bottom-4 left-1/2 z-50 flex max-w-[calc(100vw-1rem)] -translate-x-1/2 flex-row gap-0 overflow-x-auto rounded-2xl border border-neutral-800 bg-neutral-900/90 p-1 shadow-xl backdrop-blur-md xl:bottom-auto xl:left-auto xl:right-4 xl:top-1/2 xl:-translate-y-1/2 xl:translate-x-0 xl:flex-col xl:gap-1 xl:overflow-visible xl:p-1.5"
     >
       {sections.map(({ href, label, icon: Icon }) => (
         <Link
