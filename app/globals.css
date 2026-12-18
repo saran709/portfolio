@@ -146,6 +146,135 @@
   }
 }
 
+html.light {
+  color-scheme: light;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.18 0 0);
+  --card: oklch(0.99 0 0);
+  --card-foreground: oklch(0.18 0 0);
+  --popover: oklch(0.99 0 0);
+  --popover-foreground: oklch(0.18 0 0);
+  --border: oklch(0.86 0 0);
+  --input: oklch(0.86 0 0);
+  --ring: oklch(0.55 0 0);
+}
+
+html.light body,
+html.light main {
+  background-color: #fff !important;
+  color: #18181b;
+}
+
+html.light [class~="bg-neutral-950"] {
+  background-color: #fff !important;
+}
+
+html.light [class~="bg-neutral-950/70"],
+html.light [class~="bg-neutral-950/60"] {
+  background-color: rgb(255 255 255 / 46%) !important;
+}
+
+html.light [class~="bg-neutral-900"] {
+  background-color: #f1f5f9 !important;
+}
+
+html.light [class~="bg-neutral-900/90"],
+html.light [class~="bg-neutral-900/80"] {
+  background-color: rgb(241 245 249 / 68%) !important;
+}
+
+html.light [class~="bg-neutral-800"] {
+  background-color: #e2e8f0 !important;
+}
+
+html.light .text-white {
+  color: #18181b !important;
+}
+
+html.light .text-gray-200,
+html.light .text-gray-300,
+html.light .text-gray-400,
+html.light .text-gray-500,
+html.light .text-neutral-200,
+html.light .text-neutral-300,
+html.light .text-neutral-400 {
+  color: #475569 !important;
+}
+
+html.light [class~="border-neutral-800"],
+html.light [class~="border-neutral-700"],
+html.light [class~="border-gray-700"],
+html.light [class~="border-gray-600"] {
+  border-color: #cbd5e1 !important;
+}
+
+html.light [class~="hover:text-white"]:hover {
+  color: #0f172a !important;
+}
+
+html.light #positions [data-slot="card"] {
+  border-color: #94a3b8 !important;
+}
+
+html.light #positions .border-neutral-950 {
+  border-color: #64748b !important;
+}
+
+html.light #skills [data-slot="card-title"],
+html.light #skills li {
+  color: #0f172a !important;
+}
+
+html.light #skills [data-slot="card-description"] {
+  color: #475569 !important;
+}
+
+html.light #skills .text-cyan-300 {
+  color: #0e7490 !important;
+}
+
+html.light #skills .text-sky-300 {
+  color: #0369a1 !important;
+}
+
+html.light #skills .text-violet-300 {
+  color: #6d28d9 !important;
+}
+
+html.light #skills .text-amber-300 {
+  color: #b45309 !important;
+}
+
+html.light #home .bg-white {
+  background-color: #111827 !important;
+  color: #fff !important;
+}
+
+html.light #home .text-transparent.bg-clip-text {
+  background-image: linear-gradient(to right, #0f172a, #475569) !important;
+}
+
+html.light .page-network-background {
+  opacity: 0.92;
+}
+
+html.light .page-network-background .network-edge,
+html.light .page-network-background .network-ring {
+  stroke: #0e7490 !important;
+}
+
+html.light .page-network-background .network-particle {
+  fill: #0f172a !important;
+}
+
+html.light .page-network-background .network-node {
+  fill: #0369a1 !important;
+}
+
+html.light .page-network-background .network-node-accent {
+  fill: #b45309 !important;
+}
+
 /* Hide Next.js dev toolbar/overlay in development so it doesn't cover UI during previews
    This targets common dev-overlay IDs/classes; it's safe in production (element doesn't exist).
 */

@@ -4,7 +4,9 @@ import { Geist, Geist_Mono } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import Loader from "@/components/ui/loader"
 import { PageBackground } from "@/components/page-background"
+import { PageGuideChatbot } from "@/components/page-guide-chatbot"
 import { SectionNavigation } from "@/components/section-navigation"
+import { ThemeProvider } from "@/components/theme-provider"
 import { getSiteUrl } from "@/lib/site"
 import "./globals.css"
 
@@ -81,7 +83,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en" className="dark" suppressHydrationWarning>
       <head>
         <meta name="google-site-verification" content="I2BYrsWNantOwzqHl-55e_N4EK6LPyIJlVImBZJWvNg" />
         {/* Schema.org JSON-LD for Person to help search engines associate names/affiliations */}
@@ -109,13 +111,16 @@ export default function RootLayout({
         />
       </head>
       <body className={`h-dvh overflow-hidden font-sans antialiased`}>
-        <Loader />
-        <main className="relative isolate h-full overflow-hidden bg-neutral-950 pb-16 text-white xl:pb-0">
-          <PageBackground />
-          {children}
-        </main>
-        <SectionNavigation />
-        <Analytics />
+        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
+          <Loader />
+          <main className="relative isolate h-full overflow-hidden bg-neutral-950 pb-16 text-white xl:pb-0">
+            <PageBackground />
+            {children}
+          </main>
+          <PageGuideChatbot />
+          <SectionNavigation />
+          <Analytics />
+        </ThemeProvider>
       </body>
     </html>
   )

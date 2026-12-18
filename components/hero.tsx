@@ -5,7 +5,6 @@ import { ArrowRight, Github, Linkedin, Mail, Download } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
 import Script from "next/script"
-import { BackgroundPathsAnimation } from "./background-paths"
 
 function ImageSlot() {
   const [loaded, setLoaded] = useState(true)
@@ -30,10 +29,7 @@ function ImageSlot() {
 
 export function Hero() {
   return (
-    <section id="home" className="relative h-full min-h-0 flex items-center justify-center overflow-hidden bg-neutral-950 dark:bg-neutral-950">
-      {/* Animated Background Paths */}
-      <BackgroundPathsAnimation />
-
+    <section id="home" className="relative h-full min-h-0 flex items-center justify-center overflow-hidden bg-transparent">
       <Script src="https://unpkg.com/@splinetool/viewer@1.11.4/build/spline-viewer.js" type="module" />
 
       <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
